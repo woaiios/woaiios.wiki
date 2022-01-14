@@ -20,6 +20,11 @@ class Pq<E> {
     }
     
     var pq = [PqN<E>]()
+
+    var count:Int {
+        pq.count
+    }
+
     func insert(_ p:Int, _ o:E) {
         pq.append(PqN(p, o))
         shiftUp(pq.count - 1)
