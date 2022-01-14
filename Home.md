@@ -1,4 +1,5 @@
-# 优先队列
+# 模版
+## 优先队列
 ```swift
 class Pq<E : Comparable> {
     var pq = [E]()
