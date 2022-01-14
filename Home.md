@@ -1,10 +1,27 @@
 # 模版
 ## 优先队列
 ```swift
-class Pq<E : Comparable> {
-    var pq = [E]()
-    func insert(_ o:E) {
-        pq.append(o)
+class Pq<E> {
+    class PqN<E>: Comparable {
+        let p: Int
+        let v: E
+        init(_ p: Int, _ v: E) {
+            self.p = p
+            self.v = v
+        }
+
+        public static func == (_ l: PqN, _ r: PqN) -> Bool {
+            return l.p == r.p
+        }
+
+        public static func < (_ l: PqN, _ r:PqN) -> Bool {
+            return l.p < r.p
+        }
+    }
+    
+    var pq = [PqN<E>]()
+    func insert(_ p:Int, _ o:E) {
+        pq.append(PqN(p, o))
         shiftUp(pq.count - 1)
     }
 
@@ -16,7 +33,7 @@ class Pq<E : Comparable> {
         pq.swapAt(0, pq.count - 1)
         pq.removeLast()
         shiftDown(0)
-        return ret
+        return ret.v
     }
 
     func shiftDown(_ idx:Int) {
@@ -53,20 +70,5 @@ class Pq<E : Comparable> {
     }
 }
 
-class PqN<E>: Comparable {
-    let p: Int
-    let v: E
-    init(_ p: Int, _ v: E) {
-        self.p = p
-        self.v = v
-    }
 
-    public static func == (_ l: PqN, _ r: PqN) -> Bool {
-        return l.p == r.p
-    }
-
-    public static func < (_ l: PqN, _ r:PqN) -> Bool {
-        return l.p < r.p
-    }
-}
 ```
