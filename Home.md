@@ -1,5 +1,5 @@
 # 模版
-## 优先队列
+## 优先队列 小根堆
 ```swift
 class Pq<E> {
     class PqN<E>: Comparable {
