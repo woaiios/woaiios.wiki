@@ -1,3 +1,4 @@
+https://leetcode-cn.com/problems/min-cost-to-connect-all-points
 ```python3
 class Solution:
     def __init__(self):
