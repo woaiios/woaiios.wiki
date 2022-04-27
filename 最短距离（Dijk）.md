@@ -37,7 +37,7 @@ graph = defaultdict(list)
 for _ in range(m):
     u, v, w = list(map(int, input().split()))
     graph[u].append((v, w))
-    # graph[v].append((u, w))
+    # graph[v].append((u, w)) 如果是无向图， 打开注释。
 
 D = dijkstra(n, s, graph)
 print(" ".join(map(to_str, D[:-1])))
